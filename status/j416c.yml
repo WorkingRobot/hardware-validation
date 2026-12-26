@@ -1,0 +1,94 @@
+# Status for j416c. Edit with tools/hv set; history: git log -p status/j416c.yml
+features:
+  camera:
+    aura: 1.0.0b23.2
+    by: WorkingRobot
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j416c/20261226-nixos-7.3.0-1ce5def.md
+    issue: https://github.com/aurora-silicon/linux/pull/8419
+    kernel: 1ce5def3908e
+    note: NixOS, OS fw 13.5, system fw 26.5. Streams at 1080p30. Needs linux#8419
+      to work after a deep sleep.
+    state: partial
+  cpufreq:
+    aura: 1.0.0b23.2
+    by: WorkingRobot
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j416c/20261226-nixos-7.3.0-1ce5def.md
+    kernel: 1ce5def3908e
+    note: NixOS, OS fw 13.5, system fw 26.5. All three clusters reach their maximum
+      (2424, 3504 and 3504 MHz) and clock down when idle.
+    state: working
+  cpuidle:
+    aura: 1.0.0b23.2
+    by: WorkingRobot
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j416c/20261226-nixos-7.3.0-1ce5def.md
+    kernel: 1ce5def3908e
+    note: NixOS, OS fw 13.5, system fw 26.5. CPU PD holds over 98% of idle time on
+      CPUs 0, 4 and 8.
+    state: working
+  deep-sleep:
+    aura: 1.0.0b23.2
+    by: WorkingRobot
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j416c/20261226-nixos-7.3.0-1ce5def.md
+    issue: https://github.com/aurora-silicon/linux/pull/8642
+    kernel: 1ce5def3908e
+    note: NixOS, OS fw 13.5, system fw 26.5. 14 of 14 woke, longest 9 h 46 min, with
+      the sleep controller enabled in the device tree. Off by default on this board
+      until linux#8642.
+    state: partial
+  perf-pmu:
+    aura: 1.0.0b23.2
+    by: WorkingRobot
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j416c/20261226-nixos-7.3.0-1ce5def.md
+    kernel: 1ce5def3908e
+    note: NixOS, OS fw 13.5, system fw 26.5. perf stat counts cycles and instructions
+      on CPU 0 (apple_blizzard_pmu) and CPUs 4 and 8 (apple_avalanche_pmu).
+    state: working
+  touchid-internal:
+    aura: 1.0.0b23.2
+    by: WorkingRobot
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j416c/20261226-nixos-7.3.0-1ce5def.md
+    kernel: 1ce5def3908e
+    note: NixOS, OS fw 13.5, system fw 26.5. Enrolled finger unlocks KDE and authorises
+      sudo, also after deep sleep. xart_guard=1.
+    state: working
+  video:
+    aura: 1.0.0b23.2
+    by: WorkingRobot
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j416c/20261226-nixos-7.3.0-1ce5def.md
+    kernel: 1ce5def3908e
+    note: NixOS, OS fw 13.5, system fw 26.5. H.264, HEVC and VP9 at 1080p, 8-bit and
+      10-bit, match software decoding on 120 of 120 frames each.
+    state: working
+  video-enc:
+    aura: 1.0.0b23.2
+    by: WorkingRobot
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j416c/20261226-nixos-7.3.0-1ce5def.md
+    kernel: 1ce5def3908e
+    note: NixOS, OS fw 13.5, system fw 26.5. H.264 and HEVC encode 120 of 120 frames
+      at 1080p. No apple-ave-mctf device on this kernel, so MCTF is untested.
+    state: partial
+  wifi:
+    aura: 1.0.0b23.2
+    by: WorkingRobot
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j416c/20261226-nixos-7.3.0-1ce5def.md
+    kernel: 1ce5def3908e
+    note: NixOS, OS fw 13.5, system fw 26.5. BCM4388, 20 of 20 pings, 65 Mbit/s down
+      and 35 Mbit/s up over SSH at -73 dBm, back after a 9 h 46 min deep sleep.
+    state: working
+  wifi-6ghz:
+    aura: 1.0.0b23.2
+    by: WorkingRobot
+    date: '2026-12-26'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j416c/20261226-nixos-7.3.0-1ce5def.md
+    kernel: 1ce5def3908e
+    note: NixOS, OS fw 13.5, system fw 26.5. BCM4388 at 6135 MHz, HE, 20 of 20 pings.
+    state: working
